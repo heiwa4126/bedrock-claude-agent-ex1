@@ -1,0 +1,18 @@
+[project]
+name = "bedrock-claude-agent-ex1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [{ name = "Masato Ota", email = "ohtam@nec.com" }]
+requires-python = ">=3.12"
+dependencies = ["claude-agent-sdk>=0.2.195"]
+
+[project.scripts]
+bedrock-claude-agent-ex1 = "bedrock_claude_agent_ex1:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["poethepoet>=0.49.0"]
