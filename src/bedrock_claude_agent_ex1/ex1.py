@@ -6,7 +6,8 @@ from claude_agent_sdk import AssistantMessage, ClaudeAgentOptions, ResultMessage
 async def ex1():
     # エージェント型ループ：Claude が動作するときにメッセージをストリーミングします
     async for message in query(
-        prompt="Review utils.py for bugs that would cause crashes. Fix any issues you find.",
+        # prompt="Review utils.py for bugs that would cause crashes. Fix any issues you find.",
+        prompt="`example/utils.py` をレビューして、クラッシュするバグを見つけて修正し、`dist/utils.py` に反映してください。",
         options=ClaudeAgentOptions(
             allowed_tools=["Read", "Glob"],  # これらのツールを自動承認します
             permission_mode="acceptEdits",  # ファイル編集を自動承認します

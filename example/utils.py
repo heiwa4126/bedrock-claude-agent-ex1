@@ -1,4 +1,4 @@
-# https://code.claude.com/docs/ja/agent-sdk/quickstart#python%EF%BC%88uv%EF%BC%89
+# https://code.claude.com/docs/ja/agent-sdk/quickstart#create-a-buggy-file
 # からコピペした、バグのあるコード。修正しないこと
 
 
