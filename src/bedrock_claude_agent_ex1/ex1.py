@@ -11,6 +11,11 @@ async def ex1():
         options=ClaudeAgentOptions(
             allowed_tools=["Read", "Glob"],  # これらのツールを自動承認します
             permission_mode="acceptEdits",  # ファイル編集を自動承認します
+            setting_sources=[],  # これが無いと Claude Code の setting.json を探しにいってしまう
+            extra_args={
+                "debug-file": "./dist/ex1-debug.log"
+                # デバッグ用ログファイルを指定
+            },
         ),
     ):
         # 人間が読める出力を表示します
@@ -22,6 +27,8 @@ async def ex1():
                     print(f"Tool: {block.name}")  # 呼び出されているツール
         elif isinstance(message, ResultMessage):
             print(f"Done: {message.subtype}")  # 最終結果
+            ## 以下オプション: モデルの使用量を表示
+            print(f"Model usage: {message.model_usage}")
 
 
 if __name__ == "__main__":
