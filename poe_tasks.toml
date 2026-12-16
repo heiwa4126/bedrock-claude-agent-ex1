@@ -1,4 +1,4 @@
-envfile = ".env"
+envfile = ".env.bedrock"
 
 [executor]
 type = "uv"
