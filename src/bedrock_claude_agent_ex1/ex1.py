@@ -1,6 +1,27 @@
-def ex1() -> None:
-    print("ex1")
+import asyncio
+
+from claude_agent_sdk import AssistantMessage, ClaudeAgentOptions, ResultMessage, query
+
+
+async def ex1():
+    # エージェント型ループ：Claude が動作するときにメッセージをストリーミングします
+    async for message in query(
+        prompt="Review utils.py for bugs that would cause crashes. Fix any issues you find.",
+        options=ClaudeAgentOptions(
+            allowed_tools=["Read", "Glob"],  # これらのツールを自動承認します
+            permission_mode="acceptEdits",  # ファイル編集を自動承認します
+        ),
+    ):
+        # 人間が読める出力を表示します
+        if isinstance(message, AssistantMessage):
+            for block in message.content:
+                if hasattr(block, "text"):
+                    print(block.text)  # Claude の推論
+                elif hasattr(block, "name"):
+                    print(f"Tool: {block.name}")  # 呼び出されているツール
+        elif isinstance(message, ResultMessage):
+            print(f"Done: {message.subtype}")  # 最終結果
 
 
 if __name__ == "__main__":
-    ex1()
+    asyncio.run(ex1())
