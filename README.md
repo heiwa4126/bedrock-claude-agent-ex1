@@ -124,3 +124,9 @@ CLAUDE.md にはこの順位は当てはまりません。全部が足し合わ�
 と聞いたら
 
 「TypeScript SDK の resolveSettings() でほぼ実現できる」そうです。ただしアルファ版。[resolveSettings\(\)](https://code.claude.com/docs/en/agent-sdk/typescript#resolvesettings)
+
+## その他メモ
+
+### claude-agent-sdk が巨大で更新が頻繁
+
+100MB 以上あるのが頻繁に更新される...
